@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Card for APUNI</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa7c11 100%);
+      --silver-gradient: linear-gradient(135deg, #e0e0e0 0%, #ffffff 25%, #b0b0b0 50%, #f5f5f5 75%, #8a8a8a 100%);
+      --bg-gradient: radial-gradient(circle at center, #1a1a24 0%, #0f0f15 60%, #050508 100%);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(224, 224, 224, 0.25);
+      --text-main: #f5f5f7;
+      --text-muted: #b8b8c0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-gradient);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Background Animated Gold & Silver Confetti */
+    .bg-animation {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      opacity: 0.75;
+      border-radius: 2px;
+      animation: fall 9s linear infinite;
+    }
+
+    .confetti.gold {
+      background: var(--gold-gradient);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+    }
+
+    .confetti.silver {
+      background: var(--silver-gradient);
+      box-shadow: 0 0 8px rgba(224, 224, 224, 0.4);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Ambient Glowing Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: #d4af37;
+      top: 5%;
+      left: 10%;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: #a8a8a8;
+      bottom: 5%;
+      right: 10%;
+      animation: floatOrb 14s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    /* Glassmorphism Card Container */
+    .card-container {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1.5px solid var(--glass-border);
+      padding: 50px 38px;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.2),
+                  0 0 25px rgba(212, 175, 55, 0.15);
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-main);
+      border: 1px solid rgba(224, 224, 224, 0.3);
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+      color-scheme: dark;
+    }
+
+    input[type="date"]:focus {
+      border-color: #d4af37;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    button {
+      background: var(--gold-gradient);
+      color: #12100a;
+      border: none;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+      filter: brightness(1.08);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      display: none;
+      margin-top: -5px;
+      font-weight: 500;
+    }
+
+    /* Modal Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(8, 8, 12, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Popup Modal Card */
+    .popup {
+      position: relative;
+      background-color: rgba(20, 20, 28, 0.92);
+      backdrop-filter: blur(25px);
+      border: 1.5px solid rgba(224, 224, 224, 0.3);
+      padding: 42px 32px;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      transform: scale(0.9) translateY(20px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8),
+                  0 0 30px rgba(212, 175, 55, 0.2);
+      z-index: 1;
+    }
+
+    /* Background Slideshow Layer Inside Popup (Swaps every 3s across 7 images) */
+    .popup::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.25;
+      z-index: -1;
+      animation: bgSlideshow 21s infinite ease-in-out;
+    }
+
+    @keyframes bgSlideshow {
+      0%, 11% {
+        background-image: url('IMG_20251024_205711.jpg');
+      }
+      14%, 25% {
+        background-image: url('IMG_20260529_185244.jpg');
+      }
+      28%, 39% {
+        background-image: url('IMG_20251001_183445.jpg');
+      }
+      42%, 53% {
+        background-image: url('IMG_20251024_225636.jpg');
+      }
+      57%, 68% {
+        background-image: url('IMG_2506.jpg.jpg');
+      }
+      71%, 82% {
+        background-image: url('75561652_960900754294510_1294002843748925440_n.jpg');
+      }
+      85%, 96% {
+        background-image: url('216080625_498226874610031_1873506495962295333_n.jpg');
+      }
+      100% {
+        background-image: url('IMG_20251024_205711.jpg');
+      }
+    }
+
+    .overlay.active .popup {
+      transform: scale(1) translateY(0);
+    }
+
+    .popup-icon {
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: pulseIcon 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseIcon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .popup h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .popup p {
+      color: #e2e2e8;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5f5f7;
+      border: 1.5px solid rgba(224, 224, 224, 0.4);
+      padding: 12px 32px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-btn:hover {
+      background: var(--silver-gradient);
+      color: #12100a;
+      border-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Gold & Silver Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Animated Gold and Silver Confetti -->
+  <div class="bg-animation" id="confettiContainer"></div>
+
+  <!-- Input Card Container -->
+  <div class="card-container">
+    <h1>A Special Message</h1>
+    <p class="subtitle">Enter Todays Date ✨</p>
+    
+    <div class="input-group">
+      <input type="date" id="dateInput" />
+      <span class="error-msg" id="errorMsg">That's not the right date! Try 10 August 2026.</span>
+      <button onclick="checkDate()">Unlock Wish</button>
+    </div>
+  </div>
+
+  <!-- Birthday Popup Modal -->
+  <div class="overlay" id="popupOverlay">
+    <div class="popup">
+      <div class="popup-icon">👑</div>
+      <h2>Happy Birthday, Apuni 🎂 !</h2>
+
+      <p>
+        Happy birthday APUNI. Many many happy returns of the day. Agamir din gula aro sukher houk Ey dua kori.. Akhono personal income krte pari na bole website banaiye wish korlam 👀 ! In Sha Allah boro hye gift dibo 🤍 !
+        Again Happy birthday.. Amr exam er por tor bashai jeye Cake kheye ashbani 😋 !
+      </p>
+
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Generate Gold and Silver Confetti Dynamically
+    const container = document.getElementById('confettiContainer');
+    const confettiCount = 40;
+
+    for (let i = 0; i < confettiCount; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      
+      if (i % 2 === 0) {
+        confetti.classList.add('gold');
+      } else {
+        confetti.classList.add('silver');
+      }
+
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.animationDelay = Math.random() * 8 + 's';
+      confetti.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      container.appendChild(confetti);
+    }
+
+    function checkDate() {
+      const input = document.getElementById('dateInput').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const overlay = document.getElementById('popupOverlay');
+
+      if (input === '2026-08-10') {
+        errorMsg.style.display = 'none';
+        overlay.classList.add('active');
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    function closePopup() {
+      document.getElementById('popupOverlay').classList.remove('active');
+    }
+  </script>
+
+</body>
+</html>
